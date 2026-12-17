@@ -16,6 +16,7 @@ import { bookmarkAtom } from '@/data/bookmark';
 import { IoStar } from 'react-icons/io5';
 import { moveToPageOpenAtom } from '@/data/common';
 import { useEffect, useState } from 'react';
+import { submitButtonStyle } from '@/lib/design';
 
 interface IAddToBookmarkBtnProps {
   data: ProductType;
@@ -24,8 +25,6 @@ interface IAddToBookmarkBtnProps {
   count: number;
   setSubmitStatus: React.Dispatch<React.SetStateAction<string>>;
 }
-
-export const submitButtonStyle = 'w-32';
 
 export default function AddToBookmarkBtn({
   data,
@@ -36,7 +35,7 @@ export default function AddToBookmarkBtn({
 }: IAddToBookmarkBtnProps) {
   const [bookmark, setBookmark] = useRecoilState(bookmarkAtom);
   const setOpen = useSetRecoilState(moveToPageOpenAtom);
-  let [iconColor, setIconColor] = useState('text-gray-400');
+  const [iconColor, setIconColor] = useState('text-muted-foreground');
 
   const addToCart = () => {
     setSubmitStatus('bookmark');
@@ -78,12 +77,10 @@ export default function AddToBookmarkBtn({
     if (bookmark.length > 0) {
       const alreadyExistItem = bookmark.findIndex((b) => b.name === data.name);
 
-      console.log('bookmark', bookmark);
-      console.log('data', data);
       if (alreadyExistItem !== -1) {
-        setIconColor('text-green-400');
+        setIconColor('text-brand');
       } else {
-        setIconColor('text-gray-400');
+        setIconColor('text-muted-foreground');
       }
     }
   }, [bookmark]);
@@ -91,39 +88,39 @@ export default function AddToBookmarkBtn({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className={submitButtonStyle}>
+        <Button variant="outline" className={submitButtonStyle}>
           <IoStar className={iconColor} />
         </Button>
       </DialogTrigger>
-      <DialogContent className="w-[320px] rounded-md">
+      <DialogContent className="max-w-[320px]">
         <DialogHeader>
           <DialogTitle>즐겨찾기에 추가하시겠어요?</DialogTitle>
           <DialogDescription>추가하려면 OK버튼을 눌러주세요.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2 text-sm">
           <div className="grid grid-cols-6">
-            <p className="col-span-2">상품명</p>
-            <p className="col-span-4">{data.name}</p>
+            <p className="col-span-2 text-muted-foreground">상품명</p>
+            <p className="col-span-4 text-foreground">{data.name}</p>
           </div>
           <HorizontalLine />
           <div className="grid grid-cols-6">
-            <p className="col-span-2">색상</p>
-            <p className="col-span-4">{color}</p>
+            <p className="col-span-2 text-muted-foreground">색상</p>
+            <p className="col-span-4 text-foreground">{color}</p>
           </div>
           <HorizontalLine />
           <div className="grid grid-cols-6">
-            <p className="col-span-2">사이즈</p>
-            <p className="col-span-4">{size}</p>
+            <p className="col-span-2 text-muted-foreground">사이즈</p>
+            <p className="col-span-4 text-foreground">{size}</p>
           </div>
           <HorizontalLine />
           <div className="grid grid-cols-6">
-            <p className="col-span-2">개수</p>
-            <p className="col-span-4">{count}</p>
+            <p className="col-span-2 text-muted-foreground">개수</p>
+            <p className="col-span-4 text-foreground">{count}</p>
           </div>
         </div>
         <DialogFooter>
           <DialogClose>
-            <Button className={submitButtonStyle} onClick={addToCart}>
+            <Button variant="brand" className={submitButtonStyle} onClick={addToCart}>
               OK
             </Button>
           </DialogClose>

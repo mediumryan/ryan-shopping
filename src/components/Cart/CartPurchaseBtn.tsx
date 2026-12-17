@@ -32,23 +32,21 @@ function CartPurchaseBtn() {
             checkedCart.length > 0 && totalCount > 0 ? 'scale-100' : 'scale-0'
           }`}
         >
-          <Button className="bg-green-50 text-green-700 hover:bg-green-700 hover:text-green-50">
-            결제하기
-          </Button>
+          <Button variant="brand">결제하기</Button>
         </DialogTrigger>
-        <DialogContent className="w-[320px]">
+        <DialogContent className="max-w-[320px]">
           <DialogHeader>
             <DialogTitle>
               <span>결제를 진행하시겠어요?</span>
             </DialogTitle>
           </DialogHeader>
-          <DialogDescription className="text-center text-green-700 font-bold text-lg">
+          <DialogDescription className="text-center text-lg font-bold text-brand">
             <span>결제 금액 : {totalPrice.toLocaleString()}KRW</span>
           </DialogDescription>
-          <DialogFooter className="gap-1">
+          <DialogFooter>
             <DialogClose>
-              <Button className="text-green-700 bg-green-50">결제</Button>
-              <Button>돌아가기</Button>
+              <Button variant="brand">결제</Button>
+              <Button variant="ghost">돌아가기</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

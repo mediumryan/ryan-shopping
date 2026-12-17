@@ -15,11 +15,11 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex flex-col justify-center items-center">
-      <h2 className="mt-48 text-lg text-green-700 font-bold italic">
+    <div className="flex min-h-[60vh] flex-col items-center justify-center">
+      <h2 className="text-lg font-bold italic text-destructive">
         예기치 않은 오류가 발생했습니다!
       </h2>
-      <Button className="mt-8" onClick={() => reset()}>
+      <Button variant="outline" className="mt-8" onClick={() => reset()}>
         Try again
       </Button>
     </div>

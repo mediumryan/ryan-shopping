@@ -69,17 +69,15 @@ function BookmarkMoveToCartBtn() {
               : 'scale-0'
           }`}
         >
-          <Button className="bg-green-50 text-green-700 hover:bg-green-700 hover:text-green-50">
-            장바구니로
-          </Button>
+          <Button variant="brand">장바구니로</Button>
         </DialogTrigger>
-        <DialogContent className="w-[320px]">
+        <DialogContent className="max-w-[320px]">
           <DialogHeader>
             <DialogTitle>
               <span>선택된 항목</span>
             </DialogTitle>
           </DialogHeader>
-          <DialogDescription className="text-center text-gray-400 font-bold text-lg max-h-[300px] overflow-y-scroll">
+          <DialogDescription className="max-h-[300px] overflow-y-scroll text-center text-lg font-bold text-muted-foreground">
             <div className="text-sm py-8 flex flex-col gap-2 text-left">
               {checkedBookmark.map((b, index) => {
                 return (
@@ -87,27 +85,24 @@ function BookmarkMoveToCartBtn() {
                     <p>
                       <span>{b.name}</span>
                       <br />
-                      <span className="text-green-700">[{b.color}]</span>
-                      <span className="text-green-700 mx-2">[{b.size}]</span>
-                      <span className="text-green-700">[{b.count}개]</span>
+                      <span className="text-brand">[{b.color}]</span>
+                      <span className="mx-2 text-brand">[{b.size}]</span>
+                      <span className="text-brand">[{b.count}개]</span>
                     </p>
                   </div>
                 );
               })}
-              <p className="text-green-700 text-center mt-4">
+              <p className="mt-4 text-center text-brand">
                 총 [{checkedBookmark.length}] 항목
               </p>
             </div>
           </DialogDescription>
-          <DialogFooter className="gap-1">
+          <DialogFooter>
             <DialogClose>
-              <Button
-                onClick={moveToCart}
-                className="text-green-700 bg-green-50"
-              >
+              <Button variant="brand" onClick={moveToCart}>
                 장바구니로 이동
               </Button>
-              <Button>돌아가기</Button>
+              <Button variant="ghost">돌아가기</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

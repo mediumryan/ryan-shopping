@@ -23,7 +23,7 @@ export default function HeaderMenuLink({
   }, []);
 
   return (
-    <div className="flex flex-col justify-center items-center gap-2 text-gray-400">
+    <div className="flex flex-col justify-center items-center gap-2 text-muted-foreground">
       {links?.map((item) => {
         return (
           <Button

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function SignUpPage() {
   return (
-    <div className="flex flex-col items-center px-8 pt-8 pb-12 md:w-1/2 md:mx-auto">
+    <div className="page-shell flex flex-col items-center pt-8 pb-12">
       <PageTitle page_category="sign-up" />
       <SignUpForm />
     </div>

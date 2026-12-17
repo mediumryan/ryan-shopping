@@ -31,7 +31,7 @@ export default function HomeCard({ filter, title }: IHomeCardProps) {
   }, []);
 
   return (
-    <div className="group relative grid grid-cols-2 grid-rows-2 items-center p-2 h-[360px] md:min-h-[720px] rounded-md overflow-hidden">
+    <div className="group relative grid grid-cols-2 grid-rows-2 items-center h-[360px] overflow-hidden rounded-lg border border-border/60 bg-surface p-2 md:aspect-[2/3] md:h-auto">
       {data.map((item) => {
         return (
           <div key={`home-${title}-${item.id}`} className="relative h-[75%]">
@@ -49,7 +49,7 @@ export default function HomeCard({ filter, title }: IHomeCardProps) {
       })}
       <Link
         href={`/${filter}`}
-        className="absolute top-0 left-0 w-full h-full flex justify-center items-center text-white font-bold text-3xl bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 duration-300"
+        className="absolute inset-0 flex items-center justify-center bg-black/50 text-3xl font-bold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       >
         {title}
       </Link>

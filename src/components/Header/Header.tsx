@@ -32,19 +32,21 @@ function Header() {
 
   return (
     <div
-      className={`flex flex-col items-start gap-8 pt-4 px-4 md:px-48 text-gray-400 bg-white sticky top-0 w-full z-40 transition-transform duration-300 ${
+      className={`sticky top-0 z-40 w-full border-b border-border/60 bg-background/95 text-muted-foreground backdrop-blur transition-transform duration-300 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className="w-full flex justify-between items-center">
-        {/* menu */}
-        <HeaderMenu />
-        {/* logo */}
-        <HeaderLogo />
-        {/* sign */}
-        <HeaderSign />
+      <div className="page-shell flex flex-col items-start gap-8 pt-4 pb-3">
+        <div className="flex w-full items-center justify-between">
+          {/* menu */}
+          <HeaderMenu />
+          {/* logo */}
+          <HeaderLogo />
+          {/* sign */}
+          <HeaderSign />
+        </div>
+        <HeaderNavigation />
       </div>
-      <HeaderNavigation />
     </div>
   );
 }

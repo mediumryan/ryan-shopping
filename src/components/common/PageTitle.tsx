@@ -4,7 +4,7 @@ interface IPageTitleProps {
 
 export default function PageTitle({ page_category }: IPageTitleProps) {
   return (
-    <h2 className="text-2xl mb-6 font-bold italic">
+    <h2 className="mb-6 text-2xl font-bold italic text-foreground">
       {page_category.toUpperCase()}
     </h2>
   );

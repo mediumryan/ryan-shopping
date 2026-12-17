@@ -11,18 +11,18 @@ export const metadata = {
 
 export default function BookmarkPage() {
   return (
-    <div className="relative flex flex-col items-center gap-2 px-2 py-12 md:w-3/4 md:mx-auto">
+    <div className="page-shell relative flex flex-col items-center gap-2 py-12">
       <PageTitle page_category="bookmark" />
       {/* 전체삭제 / 선택삭제 */}
       <BookmarkDeleteBtn />
       {/* 카트 테이블 */}
       <BookmarkTable />
-      <p className="text-xs text-gray-400 w-full text-right my-1">
+      <p className="my-1 w-full text-right text-xs text-muted-foreground">
         * 상품명을 클릭시 이미지를 확인할 수 있습니다.
       </p>
       {/* 총 개수 및 금액 */}
       <BookmarkTotal />
-      <p className="text-xs text-gray-400 w-full text-right my-1">
+      <p className="my-1 w-full text-right text-xs text-muted-foreground">
         * 체크된 상품의 정보만 표시됩니다.
       </p>
       {/* 결제하기 버튼 */}

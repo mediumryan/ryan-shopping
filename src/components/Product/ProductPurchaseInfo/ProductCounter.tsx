@@ -23,11 +23,11 @@ export default function ProductCounter({
 
   return (
     <div className="flex items-center gap-1">
-      <Button type="button" className="font-bold" onClick={minusCount}>
+      <Button type="button" variant="outline" size="icon" onClick={minusCount}>
         -
       </Button>
       <Input type="text" className="w-12 text-center" value={count} readOnly />
-      <Button type="button" className="font-bold" onClick={plusCount}>
+      <Button type="button" variant="outline" size="icon" onClick={plusCount}>
         +
       </Button>
     </div>

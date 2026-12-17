@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { Diphylleia } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header/Header';
 import GoToTop from '@/components/GoToTop';
@@ -14,6 +15,12 @@ const geistMono = localFont({
   src: './fonts/GeistMonoVF.woff',
   variable: '--font-geist-mono',
   weight: '100 900',
+});
+
+const diphylleia = Diphylleia({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-diphylleia',
 });
 
 export const metadata: Metadata = {
@@ -32,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`relative ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`relative ${geistSans.variable} ${geistMono.variable} ${diphylleia.variable} font-sans antialiased`}
       >
         <RecoilProvider>
           <Header />

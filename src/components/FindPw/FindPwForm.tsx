@@ -2,25 +2,17 @@
 
 import Link from 'next/link';
 import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import Swal from 'sweetalert2';
-import { Noto_Sans_JP } from 'next/font/google';
 import { useRouter } from 'next/navigation';
 import ErrorMessage from '../ErrorMessage';
 import { useEffect } from 'react';
-
-const notoSansJP = Noto_Sans_JP({ subsets: ['latin'] });
+import { swalCustomSubmitBtnStyle, textFieldStyle } from '@/lib/design';
 
 type IFormInput = {
   id: string;
   pw_key: string;
-};
-
-const signInInputStyle = 'border-b-2 p-2 focus:outline-green-700';
-
-export const swalCustomSubmitBtnStyle = {
-  confirmButton: 'bg-transparent text-gray-400 shadow-md',
-  popup: `w-[320px] ${notoSansJP.className}`,
 };
 
 export default function FindPwForm() {
@@ -51,37 +43,39 @@ export default function FindPwForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 mt-8 w-3/4 md:w-1/2"
+      className="mt-8 flex w-full max-w-sm flex-col gap-4"
     >
       {/* id */}
-      <input
+      <Input
         type="text"
         placeholder="ID"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('id', { required: true })}
       />
       {errors.id && <ErrorMessage message={errors.id.message} />}
       {/* pw key */}
-      <input
+      <Input
         type="text"
         placeholder="PW Key"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('pw_key', { required: true })}
       />
       {errors.pw_key && <ErrorMessage message={errors.pw_key.message} />}
       {/* submit button */}
-      <Button type="submit">Find</Button>
+      <Button type="submit" variant="brand" className="mt-2">
+        Find
+      </Button>
       {/* footer ( sign-up / find pw ) */}
       <div className="flex items-center justify-between">
         <Link
           href="sign-up"
-          className="text-xs text-gray-400 underline hover:text-green-700 duration-300"
+          className="text-xs text-muted-foreground underline underline-offset-4 transition-colors duration-300 hover:text-brand"
         >
           Sign up
         </Link>
         <Link
           href="sign-in"
-          className="text-xs text-gray-400 underline hover:text-green-700 duration-300"
+          className="text-xs text-muted-foreground underline underline-offset-4 transition-colors duration-300 hover:text-brand"
         >
           Sign in
         </Link>

@@ -14,7 +14,7 @@ export function SizeToggle({ data, size, setSize }: ISizeToggleProps) {
         <ToggleGroup
           type="single"
           value={size.toString()}
-          className="justify-start"
+          className="flex-wrap justify-start"
           onValueChange={setSize}
         >
           {data.size.map((value) => {

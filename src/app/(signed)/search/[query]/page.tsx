@@ -11,7 +11,7 @@ export default function SearchPage({ params }: ISearchPageProps) {
   const query = decodeURIComponent(params.query);
 
   return (
-    <div className="relative flex flex-col justify-center items-center px-4 pt-8 pb-12">
+    <div className="page-shell relative flex flex-col justify-center items-center pt-8 pb-12">
       <PageTitle page_category={`「 ${query} 」 (으)로 검색한 결과입니다.`} />
       <PageWrapper isSearch={true} page_category={query} />
     </div>

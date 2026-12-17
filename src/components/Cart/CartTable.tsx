@@ -48,7 +48,7 @@ export default function CartTable() {
   }, [cart]);
 
   return (
-    <Table className="text-[10px] md:text-base">
+    <Table className="text-xs md:text-sm">
       <TableHeader>
         <TableRow>
           <TableHead>
@@ -83,7 +83,7 @@ export default function CartTable() {
               <TableCell className="min-w-[100px] text-center">
                 <CartItemCounter item={item} />
               </TableCell>
-              <TableCell>FREE</TableCell>
+              <TableCell className="text-muted-foreground">FREE</TableCell>
               <TableCell className="min-w-[100px] text-right">
                 {(item.price * item.count).toLocaleString()} KRW
               </TableCell>
@@ -91,7 +91,9 @@ export default function CartTable() {
           ))
         ) : (
           <TableRow>
-            <TableCell colSpan={6}>장바구니가 비어있어요.</TableCell>
+            <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
+              장바구니가 비어있어요.
+            </TableCell>
           </TableRow>
         )}
       </TableBody>

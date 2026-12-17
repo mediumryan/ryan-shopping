@@ -33,7 +33,7 @@ export default function HeaderMenu() {
         </div>
         <SheetFooter>
           <SheetClose asChild>
-            <div className="flex items-center text-gray-400 cursor-pointer">
+            <div className="flex items-center text-muted-foreground">
               <Link href="/sign-in" onClick={() => setOpen(false)}>
                 Sign in
               </Link>

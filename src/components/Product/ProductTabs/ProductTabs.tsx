@@ -8,9 +8,9 @@ import { ProductType } from '@/data/product';
 
 export default function ProductTabs({ data }: { data: ProductType }) {
   return (
-    <div className="md:w-4/5 md:mx-auto px-8 md:px-24 mt-8 mb-24 ">
+    <div className="page-shell mt-8 mb-24">
       <Tabs defaultValue="0">
-        <TabsList className="flex flex-wrap gap-4 w-full h-full">
+        <TabsList className="flex h-auto w-full flex-wrap gap-2">
           <TabsTrigger value="0">관련상품</TabsTrigger>
           <TabsTrigger value="1">상세정보</TabsTrigger>
           <TabsTrigger value="2">구매가이드</TabsTrigger>

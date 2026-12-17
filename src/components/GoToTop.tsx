@@ -31,7 +31,7 @@ function GoToTop() {
     >
       <FaArrowCircleUp
         onClick={goToTop}
-        className="w-8 h-8 md:w-10 md:h-10 text-gray-400 hover:text-gray-600 duration-300"
+        className="h-8 w-8 text-muted-foreground transition-colors duration-300 hover:text-foreground md:h-10 md:w-10"
       />
     </div>
   );

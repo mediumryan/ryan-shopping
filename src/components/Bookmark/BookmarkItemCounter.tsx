@@ -3,8 +3,6 @@ import { Input } from '../ui/input';
 import { useRecoilState } from 'recoil';
 import { bookmarkAtom, BookmarkType } from '@/data/bookmark';
 
-const cartCounterBtnStyle = 'p-2 w-6 shadow-none';
-
 export default function BookmarkItemCounter({ item }: { item: BookmarkType }) {
   const [bookmark, setBookmark] = useRecoilState(bookmarkAtom);
   const itemIndex = bookmark.findIndex((b) => b.id === item.id);
@@ -37,11 +35,11 @@ export default function BookmarkItemCounter({ item }: { item: BookmarkType }) {
 
   return (
     <div className="flex items-center justify-center gap-1">
-      <Button className={cartCounterBtnStyle} onClick={minusCount}>
+      <Button variant="outline" size="icon" onClick={minusCount}>
         -
       </Button>
       <Input className="w-12 text-center" type="text" value={item.count} />
-      <Button className={cartCounterBtnStyle} onClick={plusCount}>
+      <Button variant="outline" size="icon" onClick={plusCount}>
         +
       </Button>
     </div>

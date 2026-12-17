@@ -38,7 +38,7 @@ export default function HeaderMenuSearch({ setOpen }: IHeaderMenuSearchProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 text-gray-400 mb-12">
+    <div className="mb-12 flex flex-col items-center justify-center gap-4 text-muted-foreground">
       <div className="flex items-center justify-center">
         <FaMagnifyingGlass />
         <span className="text-lg font-bold">상품검색</span>
@@ -50,11 +50,11 @@ export default function HeaderMenuSearch({ setOpen }: IHeaderMenuSearchProps) {
         <Input
           type="text"
           placeholder="ex) 셔츠"
-          className="text-black"
+          className="text-foreground"
           {...register('query', { required: true })}
         />
         {errors.query && <ErrorMessage message={errors.query.message} />}
-        <Button variant="ghost" type="submit">
+        <Button variant="ghost" size="icon" type="submit">
           <FaCheck />
         </Button>
       </form>

@@ -1,19 +1,13 @@
-import { Diphylleia } from 'next/font/google';
 import Link from 'next/link';
-
-const Diphylleia_fonts = Diphylleia({
-  subsets: ['latin'],
-  weight: ['400'],
-});
 
 export default function HeaderLogo() {
   return (
     <div>
-      <Link href="/">
-        <h3
-          className={`${Diphylleia_fonts.className} text-2xl md:text-3xl`}
-          style={{ fontWeight: '700' }}
-        >
+      <Link
+        href="/"
+        className="transition-colors duration-300 hover:text-foreground"
+      >
+        <h3 className="font-display text-2xl font-bold md:text-3xl">
           Ryan Mall
         </h3>
       </Link>

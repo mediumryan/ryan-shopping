@@ -14,7 +14,7 @@ export function ColorToggle({ data, color, setColor }: IColorToggleProps) {
         <ToggleGroup
           type="single"
           value={color.toString()}
-          className="justify-start"
+          className="flex-wrap justify-start"
           onValueChange={setColor}
         >
           {data.color.map((value) => {

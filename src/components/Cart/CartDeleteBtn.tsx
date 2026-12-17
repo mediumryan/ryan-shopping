@@ -37,15 +37,15 @@ export default function CartDeleteBtn() {
         <DialogTrigger asChild disabled={checkedCart.length < 1}>
           <Button variant="outline">선택삭제</Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[320px]">
+        <DialogContent className="max-w-[320px]">
           <DialogHeader>
             <DialogTitle>선택삭제</DialogTitle>
             <DialogDescription>선택된 항목을 삭제하시겠어요?</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose>
-              <Button onClick={deleteCheckedCart}>네</Button>
-              <Button className="ml-1">아뇨</Button>
+              <Button variant="destructive" onClick={deleteCheckedCart}>네</Button>
+              <Button variant="ghost">아뇨</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>
@@ -54,15 +54,15 @@ export default function CartDeleteBtn() {
         <DialogTrigger asChild disabled={cart.length < 1}>
           <Button variant="outline">전체삭제</Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[320px]">
+        <DialogContent className="max-w-[320px]">
           <DialogHeader>
             <DialogTitle>전체삭제</DialogTitle>
             <DialogDescription>모든항목을 삭제하시겠어요?</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <DialogClose>
-              <Button onClick={deleteAllCart}>네</Button>
-              <Button className="ml-1">아뇨</Button>
+              <Button variant="destructive" onClick={deleteAllCart}>네</Button>
+              <Button variant="ghost">아뇨</Button>
             </DialogClose>
           </DialogFooter>
         </DialogContent>

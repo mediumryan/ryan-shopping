@@ -16,9 +16,9 @@ export default function CartTotal() {
   const totalPrice = useRecoilValue(cartTotalPriceAtom);
 
   return (
-    <Table className="text-[10px] md:text-base">
+    <Table className="text-xs md:text-sm">
       <TableHeader>
-        <TableRow className="bg-gray-200">
+        <TableRow className="bg-muted">
           <TableHead className="w-1/4 text-center">상품 수</TableHead>
           <TableHead className="w-1/4 text-center">상품 가격</TableHead>
           <TableHead className="w-1/4 text-center">배송비</TableHead>
@@ -26,7 +26,7 @@ export default function CartTotal() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow className="text-right bg-gray-100">
+        <TableRow className="bg-surface text-right">
           <TableCell className="w-1/4 text-center">{totalCount} 개</TableCell>
           <TableCell className="w-1/4 text-center">
             {totalPrice.toLocaleString()} KRW

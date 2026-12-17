@@ -9,7 +9,7 @@ export default function ItemCard({ item }: { item: ProductType }) {
   return (
     <Link
       href={`/product-detail/${item.id}`}
-      className="bg-gray-50 flex flex-col justify-center items-center gap-2 rounded-md overflow-hidden shadow-md hover:-translate-y-4 hover:opacity-90 duration-300"
+      className="group flex flex-col justify-center items-center gap-2 overflow-hidden rounded-lg border border-border/60 bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-border hover:shadow-md"
     >
       <div className="relative w-full h-48">
         <Image
@@ -23,19 +23,19 @@ export default function ItemCard({ item }: { item: ProductType }) {
           loader={({ src }) => src}
         />
         {item.discounted > 0 && (
-          <Badge className="absolute top-2 right-2 opacity-50">
+          <Badge variant="discount" className="absolute right-2 top-2">
             {(item.discounted * 100).toFixed()}%
           </Badge>
         )}
       </div>
-      <div className="grid grid-rows-5 justify-center items-center h-28 text-sm text-gray-400 px-4 pt-2 gap-2">
-        <p className="row-span-2 font-bold max-h-10 line-clamp-2">
+      <div className="grid grid-rows-5 justify-center items-center h-28 text-sm text-muted-foreground px-4 pt-2 gap-2">
+        <p className="line-clamp-2 max-h-10 font-bold text-foreground">
           {item.name}
         </p>
         <p className="row-span-1 line-through italic">
           {item.price.toLocaleString()} KRW
         </p>
-        <p className="row-span-1 text-green-700">
+        <p className="row-span-1 font-semibold text-brand">
           {item.discounted
             ? `${(item.price * (1 - item.discounted)).toLocaleString()} KRW`
             : `${item.price.toLocaleString()} KRW`}

@@ -26,7 +26,7 @@ export default function MoveToCart() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="w-[320px]">
+      <DialogContent className="max-w-[320px]">
         <DialogHeader>
           <DialogTitle>장바구니 페이지로 이동</DialogTitle>
           <DialogDescription>
@@ -36,9 +36,9 @@ export default function MoveToCart() {
         <DialogFooter>
           <DialogClose>
             <Link href="/cart">
-              <Button>이동</Button>
+              <Button variant="brand">이동</Button>
             </Link>
-            <Button className="ml-1">아뇨</Button>
+            <Button variant="ghost">아뇨</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

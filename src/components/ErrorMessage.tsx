@@ -4,7 +4,7 @@ export default function ErrorMessage({
   message: string | undefined;
 }) {
   return (
-    <span className="text-red-500 text-xs">
+    <span className="text-xs text-destructive">
       {message ? message : '필수 항목입니다.'}
     </span>
   );

@@ -13,7 +13,7 @@ const HOME_ITEM_LIST = [
 
 export default async function Home() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 px-4 pt-4 pb-12">
+    <div className="page-shell grid grid-cols-2 gap-4 pt-4 pb-12 md:grid-cols-3">
       {HOME_ITEM_LIST.map((item) => (
         <HomeCard key={item.id} filter={item.filter} title={item.title} />
       ))}

@@ -1,15 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import Swal from 'sweetalert2';
-import { Noto_Sans_JP } from 'next/font/google';
 import ErrorMessage from '../ErrorMessage';
 import { useEffect } from 'react';
-
-const notoSansJP = Noto_Sans_JP({ subsets: ['latin'] });
+import { swalCustomSubmitBtnStyle, textFieldStyle } from '@/lib/design';
 
 type IFormInput = {
   name: string;
@@ -17,13 +15,6 @@ type IFormInput = {
   pw: string;
   pw_check: string;
   pw_key: string;
-};
-
-const signInInputStyle = 'border-b-2 p-2 focus:outline-green-700';
-
-export const swalCustomSubmitBtnStyle = {
-  confirmButton: 'bg-transparent text-gray-400 shadow-md',
-  popup: `w-[320px] ${notoSansJP.className}`,
 };
 
 export default function SignUpForm() {
@@ -54,37 +45,37 @@ export default function SignUpForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 mt-8 w-3/4 md:w-1/2"
+      className="mt-8 flex w-full max-w-sm flex-col gap-4"
     >
       {/* name */}
-      <input
+      <Input
         type="text"
         placeholder="Name"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('name', { required: true })}
       />
       {errors.name && <ErrorMessage message={errors.name.message} />}
       {/* id */}
-      <input
+      <Input
         type="text"
         placeholder="ID"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('id', { required: true })}
       />
       {errors.id && <ErrorMessage message={errors.id.message} />}
       {/* pw */}
-      <input
+      <Input
         type="password"
         placeholder="PW"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('pw', { required: true })}
       />
       {errors.pw && <ErrorMessage message={errors.pw.message} />}
       {/* pw check */}
-      <input
+      <Input
         type="password"
         placeholder="PW Check"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('pw_check', {
           required: true,
           validate: (value) =>
@@ -93,15 +84,17 @@ export default function SignUpForm() {
       />
       {errors.pw_check && <ErrorMessage message={errors.pw_check.message} />}
       {/* pw key */}
-      <input
+      <Input
         type="text"
         placeholder="The key for finding password"
-        className={signInInputStyle}
+        className={textFieldStyle}
         {...register('pw_key', { required: true })}
       />
       {errors.pw_key && <ErrorMessage message={errors.pw_key.message} />}
       {/* submit button */}
-      <Button type="submit">Sign Up</Button>
+      <Button type="submit" variant="brand" className="mt-2">
+        Sign Up
+      </Button>
     </form>
   );
 }

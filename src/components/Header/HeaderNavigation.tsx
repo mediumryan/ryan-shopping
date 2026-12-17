@@ -15,12 +15,12 @@ export default function HeaderNavigation() {
           >
             <Link
               href={`/${data.value}`}
-              className="italic group-hover:text-black duration-300"
+              className="italic transition-colors duration-300 group-hover:text-foreground"
             >
               {data.value.toUpperCase()}
             </Link>
             {pathName === `/${data.value}` && (
-              <div className="w-full h-[2px] bg-gray-400 group-hover:bg-black duration-300" />
+              <div className="h-[2px] w-full bg-muted-foreground transition-colors duration-300 group-hover:bg-foreground" />
             )}
           </div>
         );

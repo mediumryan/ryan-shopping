@@ -28,7 +28,7 @@ export default function MoveToPage({ submitStatus }: IMoveToPageProps) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="w-[320px]">
+      <DialogContent className="max-w-[320px]">
         <DialogHeader>
           <DialogTitle>
             {submitStatus === 'cart'
@@ -44,9 +44,9 @@ export default function MoveToPage({ submitStatus }: IMoveToPageProps) {
         <DialogFooter>
           <DialogClose>
             <Link href={submitStatus === 'cart' ? '/cart' : '/bookmark'}>
-              <Button>이동</Button>
+              <Button variant="brand">이동</Button>
             </Link>
-            <Button className="ml-1">아뇨</Button>
+            <Button variant="ghost">아뇨</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

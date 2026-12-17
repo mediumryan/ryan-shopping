@@ -40,7 +40,7 @@ export default function TabsRelatedItems({ category }: { category: string[] }) {
             className="relative h-[300px] md:basis-1/3"
           >
             <div className="p-1">
-              <Card className="hover:opacity-85 duration-300">
+              <Card className="transition-shadow duration-300 hover:shadow-md">
                 <CardContent className="flex aspect-square items-center justify-center p-6">
                   <Link
                     href={`/product-detail/${item.id}`}
